@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Fight！灶门少年</title>
+    <!-- 只预加载标题界面背景图，让用户能最快看到标题画面 -->
+    <link rel="preload" href="images/ui/bg-title.webp" as="image">
+    <link rel="preload" href="images/ui/title.webp" as="image">
+    <link rel="preload" href="images/ui/start-o.webp" as="image">
+    <link rel="preload" href="images/ui/pov-o.webp" as="image">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== 游戏容器（固定1080×1920比例） ===== -->
+    <div id="gameContainer">
+
+        <!-- ========== 标题界面 ========== -->
+        <div id="screenTitle" class="screen">
+            <img class="screen-bg" src="images/ui/bg-title.webp" alt="">
+            <img class="abs-img" src="images/ui/title.webp" style="left:50px; top:300px;" alt="">
+            <img id="btnStart" class="abs-img clickable" src="images/ui/start-o.webp" style="left:280px; top:870px;" alt="开始">
+            <img id="btnTutorial" class="abs-img clickable" src="images/ui/pov-o.webp" style="left:280px; top:1280px;" alt="教程">
+        </div>
+
+        <!-- ========== 教程界面 ========== -->
+        <div id="screenTutorial" class="screen hidden">
+            <img class="screen-bg" src="images/ui/pov.webp" alt="">
+            <img id="btnBackFromTutorial" class="abs-img clickable" src="images/ui/exit.webp" style="left:33px; top:27px;" alt="退出">
+        </div>
+
+        <!-- ========== 游戏界面 ========== -->
+        <div id="screenGame" class="screen hidden">
+            <!-- 背景 -->
+            <img class="screen-bg" src="images/ui/bg-game.webp" alt="">
+
+            <!-- 信息栏背景 -->
+            <img class="abs-img" src="images/ui/bg-item.webp" style="left:0; top:0;" alt="">
+            <!-- 暂停按钮 -->
+            <img id="btnPause" class="abs-img clickable" src="images/ui/pause-item.webp" style="left:50px; top:20px;" alt="暂停">
+            <!-- 声音按钮 -->
+            <img id="btnSound" class="abs-img clickable" src="images/ui/sound-item.webp" style="left:930px; top:20px;" alt="声音">
+            <!-- 时间图标 -->
+            <img class="abs-img" src="images/ui/time-item.webp" style="left:210px; top:28px;" alt="">
+            <!-- 分数图标 -->
+            <img class="abs-img" src="images/ui/point-item.webp" style="left:577px; top:28px;" alt="">
+
+            <!-- 时间文本（格式 MM:SS） -->
+            <div id="timerText" class="abs-text" style="left:305px; top:50px; font-size:40px; color:#ffffff;">01:00</div>
+            <!-- 分数文本 -->
+            <div id="scoreText" class="abs-text" style="left:705px; top:50px; font-size:40px; color:#ffffff;">0</div>
+
+            <!-- 操作台背景 -->
+            <img class="abs-img" src="images/ui/bg-work.webp" style="left:0; top:915px;" alt="">
+
+            <!-- 需求框 - 左 -->
+            <img id="requireLeft" class="abs-img" src="images/ui/require-left.webp" style="left:84px; top:184px;" alt="">
+            <!-- 需求框 - 右 -->
+            <img id="requireRight" class="abs-img" src="images/ui/require-right.webp" style="left:640px; top:184px;" alt="">
+
+            <!-- 左边客人需求甜品（甜品在上，饮品在下） -->
+            <div id="leftDemandSweet" class="demand-item" style="left:100px; top:260px;"></div>
+            <!-- 左边客人需求饮品 -->
+            <div id="leftDemandDrink" class="demand-item" style="left:242px; top:260px;"></div>
+            <!-- 右边客人需求甜品（甜品在上，饮品在下） -->
+            <div id="rightDemandSweet" class="demand-item" style="left:657px; top:260px;"></div>
+            <!-- 右边客人需求饮品 -->
+            <div id="rightDemandDrink" class="demand-item" style="left:797px; top:260px;"></div>
+
+            <!-- 左边客人位置 -->
+            <div id="leftGuestPos" class="guest-pos" style="left:15px; top:495px;"></div>
+            <!-- 右边客人位置 -->
+            <div id="rightGuestPos" class="guest-pos" style="left:566px; top:495px;"></div>
+
+            <!-- 倒计时环形进度条 - 左（直径355px，坐标与需求框重合） -->
+            <div class="timer-ring-wrap" id="timerRingLeft" style="left:84px; top:184px;">
+                <svg class="timer-ring-svg" viewBox="0 0 355 355">
+                    <circle class="timer-ring-bg" cx="177.5" cy="177.5" r="166" />
+                    <circle class="timer-ring-progress" id="timerRingLeftProgress" cx="177.5" cy="177.5" r="166"
+                        stroke="#dd3e3e" stroke-width="23" fill="none"
+                        stroke-dasharray="1043.0" stroke-dashoffset="0"
+                        transform="rotate(-90 177.5 177.5)" />
+                </svg>
+            </div>
+            <!-- 倒计时环形进度条 - 右（直径355px，坐标与需求框重合） -->
+            <div class="timer-ring-wrap" id="timerRingRight" style="left:640px; top:184px;">
+                <svg class="timer-ring-svg" viewBox="0 0 355 355">
+                    <circle class="timer-ring-bg" cx="177.5" cy="177.5" r="166" />
+                    <circle class="timer-ring-progress" id="timerRingRightProgress" cx="177.5" cy="177.5" r="166"
+                        stroke="#dd3e3e" stroke-width="23" fill="none"
+                        stroke-dasharray="1043.0" stroke-dashoffset="0"
+                        transform="rotate(-90 177.5 177.5)" />
+                </svg>
+            </div>
+
+            <!-- 面包1 -->
+            <img id="btnB1" class="abs-img clickable bench-btn" src="images/ui/b1-work.webp" style="left:334px; top:1057px;" alt="面包1">
+            <!-- 面包2 -->
+            <img id="btnB2" class="abs-img clickable bench-btn" src="images/ui/b2-work.webp" style="left:559px; top:1057px;" alt="面包2">
+            <!-- 面包3 -->
+            <img id="btnB3" class="abs-img clickable bench-btn" src="images/ui/b3-work.webp" style="left:784px; top:1057px;" alt="面包3">
+
+            <!-- 馅料 - 草莓 -->
+            <img id="btnStraw" class="abs-img clickable bench-btn" src="images/ui/straw-work.webp" style="left:334px; top:1311px;" alt="草莓">
+            <!-- 馅料 - 芒果 -->
+            <img id="btnMango" class="abs-img clickable bench-btn" src="images/ui/mango-work.webp" style="left:559px; top:1311px;" alt="芒果">
+            <!-- 馅料 - 柠檬 -->
+            <img id="btnLemon" class="abs-img clickable bench-btn" src="images/ui/lemon-work.webp" style="left:784px; top:1311px;" alt="柠檬">
+
+            <!-- 饮品台 - 咖啡 -->
+            <img id="btnCoffee" class="abs-img clickable bench-btn" src="images/ui/coffee-work.webp" style="left:20px; top:1024px;" alt="咖啡">
+            <!-- 饮品台 - 茶 -->
+            <img id="btnTea" class="abs-img clickable bench-btn" src="images/ui/tea-work.webp" style="left:20px; top:1304px;" alt="茶">
+
+            <!-- 垃圾桶 -->
+            <img id="btnTrash" class="abs-img clickable bench-btn" src="images/ui/x-work.webp" style="left:20px; top:1641px;" alt="垃圾桶">
+            <!-- 打包袋 -->
+            <img id="btnPack" class="abs-img clickable bench-btn" src="images/ui/pack-work.webp" style="left:849px; top:1641px;" alt="打包">
+            <!-- 备餐区 -->
+            <img class="abs-img" src="images/ui/plate-work.webp" style="left:243px; top:1602px;" alt="">
+
+            <!-- 备餐区甜点 -->
+            <div id="prepSweet" class="prep-item" style="left:307px; top:1598px;"></div>
+            <!-- 备餐区饮品 -->
+            <div id="prepDrink" class="prep-item" style="left:474px; top:1598px;"></div>
+        </div>
+
+        <!-- ========== 结算界面 ========== -->
+        <div id="screenResult" class="screen hidden">
+            <img class="screen-bg" src="images/ui/bg-end.webp" alt="">
+            <img class="abs-img" src="images/ui/end.webp" style="left:112px; top:200px;" alt="">
+            <img class="abs-img" src="images/ui/today-end.webp" style="left:216px; top:504px;" alt="">
+            <img class="abs-img" src="images/ui/high-end.webp" style="left:216px; top:900px;" alt="">
+
+            <!-- 本局分数 -->
+            <div id="finalScore" class="abs-text" style="left:373px; top:620px; font-size:125px; color:#b07f4e;">0</div>
+            <!-- 最高分数 -->
+            <div id="finalHighScore" class="abs-text" style="left:373px; top:1006px; font-size:125px; color:#b07f4e;">0</div>
+
+            <!-- 退出按钮（坐标282,1300） -->
+            <img id="btnEnd" class="abs-img clickable" src="images/ui/title-end.webp" style="left:282px; top:1300px;" alt="退出">
+        </div>
+
+    </div>
+
+    <!-- 音频 -->
+    <audio id="bgm" loop preload="auto">
+        <source src="audio/Peritune_Gentle_Brew_loop.ogg" type="audio/ogg">
+    </audio>
+    <audio id="sfxTap" preload="auto">
+        <source src="audio/tap.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>

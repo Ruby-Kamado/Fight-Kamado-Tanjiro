@@ -1,0 +1,325 @@
+/* ============================================ */
+/*          🍽️ 手速上餐 - 完整样式                */
+/* ============================================ */
+
+/* 字体 */
+@font-face {
+    font-family: 'GameFont';
+    src: url('ttf/PopRumKiwi-Telop.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'ChineseFont';
+    src: url('ttf/XiangJiaoLaiWanLingGanTi-2.ttf') format('truetype');
+}
+
+/* ===== 全局重置 ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+body {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'ChineseFont', 'GameFont', 'Segoe UI', 'PingFang SC', sans-serif;
+}
+
+/* ===== 游戏容器 - 固定设计尺寸，JS缩放 ===== */
+#gameContainer {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    /* 设计尺寸 1080x1920，JS会动态缩放 */
+    width: 1080px;
+    height: 1920px;
+    transform-origin: center center;
+}
+
+/* ===== 界面通用 ===== */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== 背景图片（铺满全屏） ===== */
+.screen-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+}
+
+/* ===== 绝对定位图片 ===== */
+.abs-img {
+    position: absolute;
+    pointer-events: none;
+}
+
+.abs-img.clickable {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.abs-img.clickable:active {
+    transform: scale(0.88);
+}
+
+/* ===== 绝对定位文本 ===== */
+.abs-text {
+    position: absolute;
+    font-family: 'GameFont', sans-serif;
+    font-weight: bold;
+    text-align: center;
+    pointer-events: none;
+    line-height: 1;
+}
+
+/* ===== 需求框内物品 ===== */
+.demand-item {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.demand-item img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* ===== 客人位置 ===== */
+.guest-pos {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.guest-pos img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.guest-pos.guest-enter {
+    animation: guestEnter 0.4s ease-out;
+}
+
+@keyframes guestEnter {
+    0% { transform: scale(0.3); opacity: 0; }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.guest-pos.guest-leave {
+    animation: guestLeave 0.4s ease-in forwards;
+}
+
+@keyframes guestLeave {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.3); opacity: 0; }
+}
+
+/* ===== 环形倒计时 ===== */
+.timer-ring-wrap {
+    position: absolute;
+    width: 355px;
+    height: 355px;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.timer-ring-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.timer-ring-bg {
+    fill: none;
+    stroke: rgba(255,255,255,0.15);
+    stroke-width: 23;
+}
+
+.timer-ring-progress {
+    transition: stroke-dashoffset 0.1s linear;
+    stroke-linecap: round;
+}
+
+/* ===== 备餐区物品 ===== */
+.prep-item {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.prep-item img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.prep-item.prep-enter {
+    animation: prepEnter 0.3s ease-out;
+}
+
+@keyframes prepEnter {
+    0% { transform: scale(0.3) translateY(20px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.prep-item.packed {
+    opacity: 0.5;
+}
+
+/* ===== 界面切换动画 ===== */
+.screen.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.screen.fade-out {
+    animation: fadeOut 0.2s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.screen.slide-up {
+    animation: slideUp 0.35s ease-out;
+}
+
+@keyframes slideUp {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== 时间文本变色 ===== */
+#timerText.time-warning {
+    color: #dd3e3e !important;
+    animation: timerPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ===== 分数弹出动画 ===== */
+.score-popup {
+    position: absolute;
+    font-family: 'GameFont', sans-serif;
+    font-size: 36px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 100;
+    animation: scoreFloat 0.8s ease-out forwards;
+}
+
+.score-popup.positive { color: #4ecdc4; text-shadow: 0 0 10px rgba(78,205,196,0.5); }
+.score-popup.negative { color: #dd3e3e; text-shadow: 0 0 10px rgba(221,62,62,0.5); }
+.score-popup.bonus { color: #ffd700; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+
+@keyframes scoreFloat {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+    100% { transform: translateY(-50px) scale(1); opacity: 0; }
+}
+
+/* ===== 暂停遮罩 ===== */
+#pauseOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+#pauseOverlay .pause-text {
+    font-family: 'ChineseFont', sans-serif;
+    font-size: 50px;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255,255,255,0.3);
+    animation: pauseBlink 1s ease-in-out infinite;
+    cursor: pointer;
+    line-height: 1;
+}
+
+#pauseOverlay .back-title {
+    font-family: 'ChineseFont', sans-serif;
+    font-size: 50px;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    transition: color 0.2s ease;
+    line-height: 1;
+}
+
+#pauseOverlay .back-title:hover {
+    color: #fff;
+}
+
+@keyframes pauseBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ===== 安全区域适配 ===== */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+        padding-top: max(0px, env(safe-area-inset-top));
+        padding-bottom: max(0px, env(safe-area-inset-bottom));
+    }
+}
